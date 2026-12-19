@@ -1,8 +1,8 @@
 ## 1. Scope and compatibility
 
-- [ ] 1.1 Reconcile G03 with the existing contracts linked in proposal.md and record the exact initial supported profile.
+- [x] 1.1 Reconcile G03 with the existing contracts linked in proposal.md and record the exact initial supported profile.
 - [ ] 1.2 Confirm upstream exit-gate dependencies, hardware access, checkpoint authorization, numeric/quality thresholds and memory/SLO budgets.
-- [ ] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation.
+- [x] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation.
 
 - [ ] 1.4 Concrete contract migration: reconcile `metal-provider` / "Metal Provider Is Unconditionally Unavailable" with "Metal Provider Availability Requires Hardware Qualification" and test both old baseline and new qualified profile.
 
@@ -10,9 +10,9 @@
 
 ## 2. G03 Conditional native Metal specialization
 
-- [ ] 2.1 Implement G03: Native Metal SHALL remain a bounded Apple Silicon experiment until a macOS machine proves specialized prefill kernels improve a qualified WGPU baseline without weakening lifecycle or numerical correctness.
+- [x] 2.1 Implement G03: Native Metal SHALL remain a bounded Apple Silicon experiment until a macOS machine proves specialized prefill kernels improve a qualified WGPU baseline without weakening lifecycle or numerical correctness.
 - [ ] 2.2 Add the positive conformance case: when real Apple hardware runs the POC and reference profiles, verify the go/no-go includes MPS or simdgroup paths actually used, gains, memory and maintenance costs.
-- [ ] 2.3 Add the failure/isolation case: when macOS hardware is absent or the POC provides no justified gain, verify the Provider remains unavailable or experimental and no native compute support is claimed.
+- [x] 2.3 Add the failure/isolation case: when macOS hardware is absent or the POC provides no justified gain, verify the Provider remains unavailable or experimental and no native compute support is claimed.
 
 ## 3. Qualification, rollout and documentation
 

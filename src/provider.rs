@@ -2,7 +2,7 @@
 //! Provider, deliberately not a real device-discovery skeleton the way
 //! `providers/rocm`'s `RocmProvider` is for ROCm.
 //!
-//! # Why this is unconditionally unavailable
+//! # Current support profile
 //!
 //! Unlike CUDA or ROCm -- vendor GPU runtimes that *could* be installed
 //! on any of Windows/Linux/macOS, so "the shared library is missing" is a
@@ -21,11 +21,10 @@
 //! real before being considered done).
 //!
 //! `MetalProvider::new()` therefore always constructs successfully and
-//! always reports [`ProviderHealth::Unavailable`] and zero Devices,
-//! unconditionally, on every platform -- a real, honest, fully-verified
-//! statement of what this crate can actually do today, not a stand-in
-//! for real Metal support. See this crate's own README for what a future
-//! contributor with real macOS/Apple Silicon hardware would need to do.
+//! reports [`ProviderHealth::Unavailable`] and zero Devices on every
+//! platform. No Apple hardware qualification exists, so this crate advertises
+//! no native compute profile. WGPU remains the available Apple GPU route
+//! within its independently qualified scope.
 
 use magnetar_core::provider_status::ProviderHealth;
 use magnetar_provider_api::provider_api::{
@@ -41,15 +40,13 @@ pub fn metal_provider_metadata() -> ProviderMetadata {
         METAL_PROVIDER_NAME,
         METAL_PROVIDER_VERSION,
         METAL_PROVIDER_VENDOR,
-        "Structural placeholder for an Apple Metal Provider -- unconditionally \
-         unavailable; no macOS development or CI environment exists in this \
-         repository's tooling to implement or verify real Metal support against \
-         (see this crate's own README)",
+        "Experimental Apple Metal Provider; currently unavailable with no \
+         hardware-qualified native compute profile (see this crate's README)",
     )
 }
 
-/// The Metal Provider itself -- see this module's own doc comment for why
-/// it is unconditionally unavailable on every platform today.
+/// The Metal Provider itself. It remains unavailable until a native profile
+/// passes real Apple hardware qualification.
 pub struct MetalProvider {
     metadata: ProviderMetadata,
 }
@@ -61,7 +58,7 @@ impl MetalProvider {
         }
     }
 
-    /// Always `false` -- see this module's own doc comment.
+    /// False until a qualified native profile is implemented and enabled.
     pub fn is_available(&self) -> bool {
         false
     }
@@ -92,11 +89,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn is_unconditionally_unavailable() {
+    fn remains_unavailable_without_a_qualified_profile() {
         let provider = MetalProvider::new();
         assert!(!provider.is_available());
         assert_eq!(provider.health(), ProviderHealth::Unavailable);
         assert!(provider.devices().is_empty());
+    }
+
+    #[test]
+    fn reports_no_native_compute_profile_in_metadata() {
+        let provider = MetalProvider::new();
+        assert!(
+            provider
+                .metadata()
+                .description
+                .contains("no hardware-qualified native compute profile")
+        );
+        assert!(!provider.is_available());
     }
 
     #[test]

@@ -11,6 +11,8 @@
 
 The native Metal Provider SHALL construct safely on every host. It SHALL report Unavailable and expose no Devices on non-macOS systems, when required libraries or Devices are absent, or when no real-Apple-hardware-qualified profile is enabled. On a supported macOS host it MAY report a narrowly qualified experimental or production profile after real hardware conformance and comparison with WGPU. Platform-conditional compilation alone SHALL NOT constitute proof of support.
 
+The initial supported profile is unavailable on every host: no target hardware, qualified profile, or native compute implementation is present in this change. Discovery or platform compilation alone SHALL NOT promote this baseline.
+
 #### Scenario: Non-macOS or unqualified environment
 
 - **WHEN** the Metal Provider is constructed without an enabled qualified Apple profile
@@ -29,7 +31,7 @@ The native Metal Provider SHALL construct safely on every host. It SHALL report 
 
 ### Requirement: Metal Provider Documents Its Measured Scope
 
-Metal documentation SHALL distinguish WGPU's existing Apple GPU access from native specialized prefill experiments, explain any actually verified simdgroup_matrix or MPS use without assuming AMX access, and publish measured support limits and the real Apple hardware used. Missing hardware SHALL be documented as an unvalidated proposal, not native compute support.
+Metal documentation SHALL distinguish WGPU's existing Apple GPU access from native specialized prefill experiments, explain any actually verified simdgroup_matrix or MPS use without assuming AMX access, and publish measured support limits and the real Apple hardware used. Missing hardware SHALL be documented as an unvalidated proposal, not native compute support. Claims that WGPU cannot access a specific native feature or that native prefill is faster require evidence for the relevant target and implementation.
 
 #### Scenario: POC has no target hardware evidence
 
