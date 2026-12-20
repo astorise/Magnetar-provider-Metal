@@ -10,7 +10,7 @@
 
 ## 2. G03 Conditional native Metal specialization
 
-- [x] 2.1 Implement G03: Native Metal SHALL remain a bounded Apple Silicon experiment until a macOS machine proves specialized prefill kernels improve a qualified WGPU baseline without weakening lifecycle or numerical correctness.
+- [ ] 2.1 Implement G03: Native Metal SHALL remain a bounded Apple Silicon experiment until a macOS machine proves specialized prefill kernels improve a qualified WGPU baseline without weakening lifecycle or numerical correctness.
 - [ ] 2.2 Add the positive conformance case: when real Apple hardware runs the POC and reference profiles, verify the go/no-go includes MPS or simdgroup paths actually used, gains, memory and maintenance costs.
 - [x] 2.3 Add the failure/isolation case: when macOS hardware is absent or the POC provides no justified gain, verify the Provider remains unavailable or experimental and no native compute support is claimed.
 

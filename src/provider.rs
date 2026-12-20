@@ -94,6 +94,8 @@ mod tests {
         assert!(!provider.is_available());
         assert_eq!(provider.health(), ProviderHealth::Unavailable);
         assert!(provider.devices().is_empty());
+        assert!(provider.execution_api().is_none());
+        assert!(provider.kernel_advertisements().is_empty());
     }
 
     #[test]
